@@ -172,12 +172,15 @@ function office(d){
  $('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
 }
 let ZR=null;
+const ODAIMG={"ceo": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113930_cbaf037f-6f02-4b40-9d25-af6a6e6ee676.png", "yaz": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113924_198a0d6a-5cf8-459c-9c73-e9f5e2387ed2.png", "icr": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113925_877ce5b5-f5a5-40d4-9bd3-39846bd8f292.png", "krm": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113928_9fa11006-9961-46c5-ab0c-56b8fd320de9.png", "yk": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113927_d600c02f-2a8c-44b2-a2b1-f3535aa0d4e3.png", "mut": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113930_0921489f-f3d2-42d5-9453-b9d59c650c25.png", "mkt": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113925_188ef93a-5fec-4287-af65-96d5aaa5a247.png", "crm": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113926_f3b744ce-d3cc-41f5-89d8-f8e92b2206d4.png", "lob": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113929_515a7ae4-704b-411b-99d9-ed855c591d0c.png", "fin": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113928_864acf88-0a29-4ace-8c5d-c59102329096.png", "koc": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_113929_1faad5b7-10af-4db2-b4fa-c2a83a24ba87.png"};
 function fit(w,hh){ZR=[w,hh];const v=$('zview'),W=innerWidth,H=innerHeight,r=w/hh;let vw=W,vh=W/r;if(vh>H){vh=H;vw=H*r}v.style.width=vw+'px';v.style.height=vh+'px'}
 addEventListener('resize',()=>{if(ZR&&$('zoom').open)fit(...ZR)});
 function openRoom(id,sel){
  const [x,y,w,hh,ad]=ODA[id],ppl=OD[id]||[],img=$('office').querySelector('img').src;
- const v=$('zview');fit(w,hh);v.style.backgroundImage=`url("${img}")`;
- v.style.backgroundSize=`${10000/w}% ${10000/hh}%`;v.style.backgroundPosition=`${x/(100-w)*100}% ${y/(100-hh)*100}%`;
+ const v=$('zview');
+ if(ODAIMG[id]){ZR=null;v.style.width='100vw';v.style.height='100dvh';v.style.borderRadius='0';v.style.backgroundImage=`url("${ODAIMG[id]}")`;v.style.backgroundSize='cover';v.style.backgroundPosition='center'}
+ else{v.style.borderRadius='';fit(w,hh);v.style.backgroundImage=`url("${img}")`;v.style.backgroundSize=`${10000/w}% ${10000/hh}%`;v.style.backgroundPosition=`${x/(100-w)*100}% ${y/(100-hh)*100}%`}
+ v.style.animation='none';void v.offsetWidth;v.style.animation='';
  $('ztitle').textContent=ad;
  $('zsub').textContent=ppl.length?`${ppl.filter(p=>p.t!=='h').length} ajan · ${ppl.filter(p=>p.t==='h').length} insan`:'Ortak alan';
  $('zpeople').innerHTML=ppl.length?ppl.map((p,i)=>chip(p,i,true)).join(''):'<p class="empty">Bu odada masa yok; herkesin ortak alanı.</p>';
