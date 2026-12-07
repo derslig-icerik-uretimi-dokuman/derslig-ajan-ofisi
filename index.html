@@ -66,6 +66,17 @@ section{padding:clamp(32px,5vw,64px) 0 0}
 .m{text-align:center;transition:opacity .25s}.m.off{opacity:.25}
 .m img{width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;background:#08484d}
 .m h4{margin:8px 0 0;font:700 17px "Red Hat Display",sans-serif}.m p{margin:2px 0 0;font-size:13px;color:#cfe9e7}
+.office{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(11,31,75,.18);background:#e9e2d6;max-width:900px;margin:0 auto}
+.office>img{display:block;width:100%;height:auto;aspect-ratio:1}
+.room{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(3px,.8vw,8px);gap:4px;pointer-events:none}
+.rl{pointer-events:auto;font:700 clamp(10px,1.4vw,13px)/1.2 "Red Hat Display",sans-serif;background:rgba(11,31,75,.88);color:#fff;padding:3px 8px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.rl.yk{background:rgba(11,93,99,.92)}.rl.dim{background:rgba(11,31,75,.55)}
+.av{display:flex;flex-wrap:wrap;gap:3px;pointer-events:auto}
+.av a,.av span{width:clamp(20px,3.4vw,34px);height:clamp(20px,3.4vw,34px);border-radius:50%;display:grid;place-items:center;font:700 clamp(8px,1.1vw,11px) "Red Hat Display",sans-serif;color:#fff;background:#0b1f4b;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);text-decoration:none;overflow:hidden}
+.av a.ag{border-color:#e0115f;padding:0}.av a.ag img{width:100%;height:100%;object-fit:cover}
+.av .yk{background:#0b5d63}
+.legend2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend2 i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.strip{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.live i{animation:none}.strip img,.m{transition:none}}
@@ -84,6 +95,11 @@ footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
  </div>
 </header>
 <main class="wrap">
+ <section aria-labelledby="of-h">
+  <div class="sec-h"><h2 id="of-h">Ofis, kuşbakışı</h2><p>400 m²'lik katın üstten görünümü. Her odada kimin çalıştığını görürsün; bir kişiye ya da ajana dokununca departmanına gidersin.</p></div>
+  <div class="office" id="office"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_112824_15727933-29ec-4fc6-91ca-9a0f40110582.png" alt="Derslig ofisinin kuşbakışı görünümü: dokuz oda, lobi ve yönetim kurulu salonu"></div>
+  <div class="legend2"><span><i style="background:#0b1f4b"></i>İnsan</span><span><i style="background:#e0115f"></i>AI ajan</span><span><i style="background:#0b5d63"></i>AI Yönetim Kurulu</span></div>
+ </section>
  <section aria-labelledby="dep-h">
   <div class="sec-h"><h2 id="dep-h">Departmanlar</h2><p>Her katta o departmanın ajanları ve ekip arkadaşları. Ajanların son çalışma tarihi ve gözlem ilerlemesi canlıdır.</p></div>
   <div id="floors"><p class="empty">Yükleniyor…</p></div>
@@ -103,6 +119,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const gun=d=>{if(!d)return '—';const t=new Date(d+'T12:00:00'),n=new Date();const g=Math.round((n-t)/864e5);return g<=0?'bugün':g===1?'dün':g+' gün önce'};
 const img=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:`<img alt="">`;
+const ODA={ceo:[2,2,28,32,'CEO Ofisi'],yaz:[31,2,37,32,'Yazılım'],icr:[69,2,26,32,'İçerik'],krm:[2,35,24,33,'Kurumsal'],yk:[27.3,35,18.5,33,'YK Salonu'],mut:[46.5,35,26.5,33,'Mutfak'],mkt:[73.7,35,21.3,33,'Marketing'],crm:[2,69,24,27,'CRM & Telemarketing'],lob:[27.3,69,26.6,27,'Lobi'],fin:[54.9,69,17.5,27,'Finans'],koc:[73.3,69,21.7,27,'Koçluk']};
+const DEP2ODA={'CEO Ofisi':'ceo','Marketing (DMY)':'mkt','Koçluk & Özel Ders (DPK)':'koc','CRM & Telemarketing (DCT)':'crm','Kurumsal Satış & Destek (DKS)':'krm','İçerik (DAY)':'icr','Yazılım (DDY)':'yaz','Finans (DFD)':'fin'};
+const slug=s=>'dep-'+(DEP2ODA[s]||String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+function office(d){
+ const by={};const add=(oda,html)=>{(by[oda]=by[oda]||[]).push(html)};
+ d.ajanlar.forEach(a=>{const o=DEP2ODA[a.departman];if(o)add(o,`<a class="ag" href="#${slug(a.departman)}" title="${esc(a.ad)} · ${esc(a.rol)} (AI ajan)">${a.portre?`<img src="${esc(a.portre)}" alt="${esc(a.ad)}">`:esc(a.ad[0])}</a>`)});
+ d.ekip.forEach(p=>{const o=DEP2ODA[p.departman];if(o)add(o,`<a href="#${slug(p.departman)}" title="${esc(p.ad)} · ${esc(p.rol)}">${esc(p.bas)}</a>`)});
+ add('yk',`<span class="yk" title="AI Yönetim Kurulu: ${d.kurul.uyeler.length} üye">${d.kurul.uyeler.length}</span>`);
+ $('office').insertAdjacentHTML('beforeend',Object.entries(ODA).map(([id,[x,y,w,hh,ad]])=>{
+  const ppl=by[id]||[];const cls=id==='yk'?'rl yk':(ppl.length?'rl':'rl dim');
+  return `<div class="room" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%">${ppl.length?`<div class="av">${ppl.join('')}</div>`:''}<a class="${cls}" href="#${id==='yk'?'yk-h':'dep-'+id}">${esc(ad)}</a></div>`}).join(''));
+}
 function render(d){
  $('upd').textContent='Canlı · son güncelleme '+d.guncelleme;
  const aj=d.ajanlar,insan=d.ekip.length;
@@ -118,7 +146,7 @@ function render(d){
     <span class="tag ag">AI ajan</span><span class="tag ${x.durum.startsWith('Gözlem')?'ob':''}">${esc(x.durum)}</span>${x.bagli?`<span class="tag">↳ ${esc(x.bagli)}</span>`:''}
     ${g}<div class="meta">Son çalışma: ${esc(gun(x.son_calisma))} · bu hafta ${esc(x.hafta_kayit)} kayıt</div></div></article>`}).join('');
   const ppl=e.map(p=>`<span class="pp"><b>${esc(p.bas)}</b>${esc(p.ad?p.ad+' · ':'')}${esc(p.rol)}</span>`).join('');
-  return `<div class="floor"><div class="door"><h3>${esc(dep)}</h3><small>${a.length} ajan · ${e.length} insan</small></div>
+  return `<div class="floor" id="${slug(dep)}"><div class="door"><h3>${esc(dep)}</h3><small>${a.length} ajan · ${e.length} insan</small></div>
    ${cards?`<div class="cards">${cards}</div>`:'<p class="empty">Bu katta henüz ajan yok.</p>'}
    ${ppl?`<div class="people" aria-label="Ekip">${ppl}</div>`:''}</div>`}).join('');
  const kom=['Tümü',...d.kurul.komiteler];
@@ -131,7 +159,7 @@ function filt(k){
  document.querySelectorAll('#board .m').forEach(m=>m.classList.toggle('off',k!=='Tümü'&&!m.dataset.kom.includes(key)));
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filt(b.dataset.k)});
-fetch('data/status.json',{cache:'no-store'}).then(r=>r.json()).then(render)
+fetch('data/status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{render(d);office(d)})
  .catch(()=>{$('floors').innerHTML='<p class="empty">Durum dosyası yüklenemedi.</p>';$('upd').textContent='Bağlantı yok'});
 }
 </script>

@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-07 14:24",
+ "guncelleme": "2026-12-07 14:30",
  "ajanlar": [
   {
    "id": "arif",
@@ -144,7 +144,7 @@
   {
    "bas": "AÇ",
    "ad": "Anıl Çalışkol",
-   "rol": "CTO",
+   "rol": "CTO & Chief Transformation Officer",
    "departman": "Yazılım (DDY)"
   },
   {
@@ -167,84 +167,84 @@
    {
     "id": "ayse",
     "ad": "Ayşe",
-    "rol": "Operasyon ve süreç",
+    "rol": "Süreç ve verimlilik danışmanı",
     "komite": "Teknoloji · Operasyon (başkan)",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110250_bc825436-7827-4eb7-b00f-16fd14922452.png"
    },
    {
     "id": "kerem",
     "ad": "Kerem",
-    "rol": "Strateji ve birim ekonomisi",
+    "rol": "Strateji ve iş modeli danışmanı",
     "komite": "Finans · Büyüme",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110249_3c2d328f-5ebf-4b04-842a-6446a892d824.png"
    },
    {
     "id": "zeynep",
     "ad": "Zeynep",
-    "rol": "Okul ve kolej yönetimi",
+    "rol": "Okul yönetimi danışmanı",
     "komite": "Büyüme · Eğitim · Operasyon",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110256_1be27e8a-23c8-42f7-adef-213d1ee30cb7.png"
    },
    {
     "id": "murat",
     "ad": "Murat",
-    "rol": "B2C pazarlama",
+    "rol": "Tüketici pazarlaması danışmanı",
     "komite": "Büyüme (başkan)",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110254_fda89fc5-ba28-4314-9881-bc6d09de027c.png"
    },
    {
     "id": "selin",
     "ad": "Selin",
-    "rol": "Finans yönetimi (CFO)",
+    "rol": "Nakit ve bütçe disiplini danışmanı",
     "komite": "Finans (başkan) · Operasyon",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110253_b509eafe-dcaf-4cdb-8499-5790d44ac671.png"
    },
    {
     "id": "tolga",
     "ad": "Tolga",
-    "rol": "Hazine ve finansman",
+    "rol": "Finansman danışmanı",
     "komite": "Finans",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110257_4d410bde-8d83-4ef6-ba17-a32d82a29b4d.png"
    },
    {
     "id": "hakan",
     "ad": "Hakan",
-    "rol": "Vergi ve teşvik (YMM)",
+    "rol": "Vergi ve teşvik danışmanı",
     "komite": "Finans",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110255_6169537a-7dd6-4530-9adb-fadc8c3f4ae5.png"
    },
    {
     "id": "deniz",
     "ad": "Deniz",
-    "rol": "Öğrenme tasarımı",
+    "rol": "Öğrenme deneyimi danışmanı",
     "komite": "Eğitim · Teknoloji",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110251_c1f5a1db-3813-4e37-8c10-cd94e90bedbd.png"
    },
    {
     "id": "nil",
     "ad": "Nil",
-    "rol": "Program ve ölçme-değerlendirme",
+    "rol": "Müfredat ve ölçme danışmanı",
     "komite": "Eğitim (başkan)",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110250_13725b6e-f8d7-4bcb-b803-4961efa62186.png"
    },
    {
     "id": "gulay",
     "ad": "Gülay Öğretmen",
-    "rol": "Sınıf gerçekliği",
+    "rol": "Sınıf gerçekliği danışmanı",
     "komite": "Eğitim",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110259_fbbfc51c-0ac2-49e6-842f-bbc1e1593cf5.png"
    },
    {
     "id": "can",
     "ad": "Can",
-    "rol": "Platform ve mimari",
+    "rol": "Mimari ve ölçekleme danışmanı",
     "komite": "Teknoloji (başkan) · Operasyon",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110300_116ae39d-32b2-4ec7-b14f-48b74f03e0a2.png"
    },
    {
     "id": "ece",
     "ad": "Ece",
-    "rol": "Mobil ürün",
+    "rol": "Mobil deneyim danışmanı",
     "komite": "Büyüme · Teknoloji",
     "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110301_a322147d-0b97-4078-8b93-8f150c2a31dd.png"
    }
