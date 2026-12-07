@@ -81,24 +81,29 @@ section{padding:clamp(32px,5vw,64px) 0 0}
 .room:hover,.room:focus-visible{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 3px rgba(224,17,95,.75);outline:none}
 .pin{width:clamp(20px,3.4vw,34px);height:clamp(20px,3.4vw,34px);border-radius:50%;display:grid;place-items:center;padding:0;font:700 clamp(8px,1.1vw,11px) "Red Hat Display",sans-serif;color:#fff;background:#0b1f4b;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);overflow:hidden;cursor:pointer}
 .pin img{width:100%;height:100%;object-fit:cover}.pin.a{border-color:#e0115f}.pin.k{background:#0b5d63;border-color:#5fd0c9}
-dialog#zoom{width:min(860px,94vw);max-height:94vh;border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto}
-dialog#zoom::backdrop{background:rgba(7,15,38,.7)}
-.zh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
-.zh h3{font-size:26px}.zh small{color:var(--mute);font-size:13px;display:block;margin-top:4px}
-#zclose{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer}
-#zview{width:100%;background-repeat:no-repeat;max-height:52vh;animation:zin .35s ease-out}
-@keyframes zin{from{transform:scale(.6);opacity:.3}to{transform:none;opacity:1}}
-#zpeople{display:flex;flex-wrap:wrap;gap:12px 14px;padding:16px 18px 6px}
-#zpeople .pin{width:64px;height:auto;aspect-ratio:auto;border-radius:14px;background:transparent;border:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
-#zpeople .pin>img,#zpeople .pin>span{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:700 16px "Red Hat Display",sans-serif;border:3px solid transparent}
+.zfs{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#070f26;color:#fff;overflow:hidden}
+.zfs::backdrop{background:#070f26}
+.zh{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,28px);background:linear-gradient(#070f26ee,#070f2600)}
+.zh h3{font-size:clamp(24px,3.5vw,34px);color:#fff}.zh small{color:#c9d4ee;font-size:13px;display:block;margin-top:4px}
+#zclose{min-width:48px;min-height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
+#zclose:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#zstage{position:absolute;inset:0;display:grid;place-items:center}
+#zview{position:relative;background-repeat:no-repeat;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:zin .4s ease-out}
+@keyframes zin{from{transform:scale(.35);opacity:.2}to{transform:none;opacity:1}}
+#zpeople{position:absolute;left:50%;bottom:clamp(10px,2vh,22px);transform:translateX(-50%);z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;max-width:min(94vw,980px);padding:10px 14px;border-radius:18px;background:rgba(7,15,38,.72);backdrop-filter:blur(8px)}
+#zpeople .empty{color:#c9d4ee;margin:0}
+#zpeople .pin{width:64px;height:auto;border-radius:14px;background:transparent;border:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+#zpeople .pin>img,#zpeople .pin>span{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:700 16px "Red Hat Display",sans-serif;border:3px solid #fff}
 #zpeople .pin.a>img{border-color:#e0115f}#zpeople .pin.k>img{border-color:#5fd0c9}
 #zpeople .pin em{font:600 12.5px "Red Hat Text",sans-serif;font-style:normal;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#zpeople .pin.on>img,#zpeople .pin.on>span{box-shadow:0 0 0 3px var(--paper),0 0 0 6px #ffb703}
-#zdetail{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:12px 18px 22px;align-items:start}
+#zpeople .pin.on>img,#zpeople .pin.on>span{box-shadow:0 0 0 3px #070f26,0 0 0 6px #ffb703}
+#zpeople .pin:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#zdetail{position:absolute;right:clamp(12px,3vw,32px);top:84px;z-index:3;width:min(360px,92vw);display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.45)}
 #zdetail:empty{display:none}
-#zdetail h4{margin:2px 0;font:700 21px "Red Hat Display",sans-serif}#zdetail .r{margin:0 0 8px;color:var(--mute)}
-.dav{width:88px;height:88px;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:900 28px "Red Hat Display",sans-serif}
+#zdetail h4{margin:2px 0;font:700 20px "Red Hat Display",sans-serif}#zdetail .r{margin:0 0 8px;color:var(--mute);font-size:14px}
+.dav{width:72px;height:72px;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:900 24px "Red Hat Display",sans-serif}
 .dav img{width:100%;height:100%;object-fit:cover}.dav.k{background:#0b5d63}
+@media(max-width:700px){#zdetail{left:50%;right:auto;transform:translateX(-50%);top:auto;bottom:calc(clamp(10px,2vh,22px) + 112px)}}
 @media(prefers-reduced-motion:reduce){#zview{animation:none}.room{transition:none}}
 footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.strip{justify-content:flex-start}}
@@ -135,7 +140,7 @@ footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
   </div>
  </section>
 </main>
-<dialog id="zoom" aria-labelledby="ztitle"><div class="zh"><div><h3 id="ztitle"></h3><small id="zsub"></small></div><button type="button" id="zclose" aria-label="Kapat">×</button></div><div id="zview" role="img" aria-label="Odanın yakından görünümü"></div><div id="zpeople"></div><div id="zdetail" aria-live="polite"></div></dialog>
+<dialog id="zoom" class="zfs" aria-labelledby="ztitle"><div class="zh"><div><h3 id="ztitle"></h3><small id="zsub"></small></div><button type="button" id="zclose" aria-label="Kapat">×</button></div><div id="zstage"><div id="zview" role="img" aria-label="Odanın yakından görünümü"></div></div><div id="zpeople"></div><div id="zdetail" aria-live="polite"></div></dialog>
 <footer class="wrap">Portreler yapay zekâ ile üretilmiş kurgusal karakterlerdir. Kaynak: derslig-agents reposu, her sabah otomatik.</footer>
 <script>
 {
@@ -166,9 +171,12 @@ function office(d){
  $('zclose').addEventListener('click',()=>$('zoom').close());
  $('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
 }
+let ZR=null;
+function fit(w,hh){ZR=[w,hh];const v=$('zview'),W=innerWidth,H=innerHeight,r=w/hh;let vw=W,vh=W/r;if(vh>H){vh=H;vw=H*r}v.style.width=vw+'px';v.style.height=vh+'px'}
+addEventListener('resize',()=>{if(ZR&&$('zoom').open)fit(...ZR)});
 function openRoom(id,sel){
  const [x,y,w,hh,ad]=ODA[id],ppl=OD[id]||[],img=$('office').querySelector('img').src;
- const v=$('zview');v.style.aspectRatio=`${w}/${hh}`;v.style.backgroundImage=`url("${img}")`;
+ const v=$('zview');fit(w,hh);v.style.backgroundImage=`url("${img}")`;
  v.style.backgroundSize=`${10000/w}% ${10000/hh}%`;v.style.backgroundPosition=`${x/(100-w)*100}% ${y/(100-hh)*100}%`;
  $('ztitle').textContent=ad;
  $('zsub').textContent=ppl.length?`${ppl.filter(p=>p.t!=='h').length} ajan · ${ppl.filter(p=>p.t==='h').length} insan`:'Ortak alan';
