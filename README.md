@@ -1,4 +1,4 @@
-# Derslig Ajan Ofisi
+# Derslig Ofisi
 
 Derslig'de insanlar ve yapay zekâ ajanlarının birlikte çalıştığı ofisin herkese açık vitrini.
 
