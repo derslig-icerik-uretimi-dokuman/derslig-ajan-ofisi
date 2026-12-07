@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Derslig Ajan Ofisi</title>
+<meta name="description" content="Derslig'de insanlar ve yapay zekâ ajanları aynı ofiste çalışıyor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, oyunbaz ama düzenli; bir şirketin lobisindeki çalışan panosu.
+   IDEA: bina girişindeki "kim nerede" panosu — departman katları, kapı tabelaları, isim kartları.
+   PICTURE: 3D karakter portreleri; ajanlar büyük kart, insanlar baş harf rozeti, kurul ayrı salon.
+   COLOUR and TYPE: oxford mavisi bant, macenta = ajan, petrol yeşili = yönetim kurulu; Red Hat.
+   LAYOUT: hero (başlık + canlı sayaç + portre şeridi) → departmanlar → kurul salonu → altbilgi. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f5fa,#070f26);--paper:light-dark(#fff,#0f1b3d);--ink:light-dark(#0b1f4b,#eaf0fb);
+ --mute:light-dark(#5b6785,#9fb0d2);--line:light-dark(#dde3ef,#22335f);--band:#0b1f4b;--agent:#e0115f;
+ --board:#0b5d63;--human:light-dark(#0b1f4b,#8fb0ff);--chip:light-dark(#eef1f8,#16264f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:var(--band);color:#fff;padding:clamp(28px,5vw,64px) 0 0;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:900}
+.hero p{color:#c9d4ee;max-width:48ch;margin:.8em 0 0;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 30px;margin:26px 0 clamp(28px,4vw,48px)}
+.stat b{display:block;font:900 clamp(28px,4vw,38px)/1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:#c9d4ee}.stat.a b{color:#ff5c93}.stat.k b{color:#5fd0c9}
+.strip{display:flex;justify-content:flex-end;align-items:flex-end;gap:0;height:clamp(180px,26vw,300px)}
+.strip img{height:100%;aspect-ratio:1;object-fit:cover;margin-left:-6%;border-radius:22px 22px 0 0;box-shadow:-10px 0 30px rgba(0,0,0,.35);background:#0b1f4b;transition:transform .3s}
+.strip img:first-child{margin-left:0}.strip img:hover{transform:translateY(-8px)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.1);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.live i{width:8px;height:8px;border-radius:50%;background:#5fd38a;box-shadow:0 0 0 0 rgba(95,211,138,.7);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(95,211,138,0)}100%{box-shadow:0 0 0 0 rgba(95,211,138,0)}}
+section{padding:clamp(32px,5vw,64px) 0 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;margin-bottom:20px}
+.sec-h h2{font-size:clamp(28px,4vw,40px)}.sec-h p{margin:0;color:var(--mute);max-width:56ch}
+.floor{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin-bottom:18px}
+.door{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
+.door h3{font-size:22px}.door small{color:var(--mute);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.card img{width:96px;height:96px;border-radius:18px;object-fit:cover;background:var(--band)}
+.card h4{margin:2px 0 2px;font:700 19px "Red Hat Display",sans-serif}
+.card .r{font-size:14px;color:var(--mute);margin:0 0 8px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;margin:0 6px 6px 0;background:var(--chip);color:var(--ink)}
+.tag.ag{background:var(--agent);color:#fff}.tag.ob{background:#ffe9a8;color:#5b4300}
+.meter{height:6px;border-radius:9px;background:var(--chip);overflow:hidden;margin:4px 0 2px}
+.meter i{display:block;height:100%;background:var(--agent)}
+.meta{font-size:13px;color:var(--mute)}
+.people{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.pp{display:flex;align-items:center;gap:10px;background:var(--chip);border-radius:99px;padding:4px 14px 4px 4px;font-size:14px}
+.pp b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--human);color:#fff;font:700 13px "Red Hat Display",sans-serif}
+:root[data-theme=dark] .pp b{color:#0b1f4b}
+.empty{color:var(--mute);font-size:14px}
+.board{background:var(--board);color:#fff;border-radius:16px;padding:clamp(18px,3vw,32px)}
+.board .sec-h p{color:#cfe9e7}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font:600 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:var(--board)}
+.filters button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.grid12{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:16px}
+.m{text-align:center;transition:opacity .25s}.m.off{opacity:.25}
+.m img{width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;background:#08484d}
+.m h4{margin:8px 0 0;font:700 17px "Red Hat Display",sans-serif}.m p{margin:2px 0 0;font-size:13px;color:#cfe9e7}
+footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.strip{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}.strip img,.m{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="live"><i></i><span id="upd">Canlı · yükleniyor</span></span>
+   <h1>Derslig Ajan Ofisi</h1>
+   <p>Derslig'de insanlar ve yapay zekâ ajanları aynı ofiste çalışıyor. Ajanlar önce ekibi izleyip öğreniyor, sonra nerede yardım edeceklerini kendileri öneriyor. Bu pano her sabah güncellenir.</p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+ </div>
+</header>
+<main class="wrap">
+ <section aria-labelledby="dep-h">
+  <div class="sec-h"><h2 id="dep-h">Departmanlar</h2><p>Her katta o departmanın ajanları ve ekip arkadaşları. Ajanların son çalışma tarihi ve gözlem ilerlemesi canlıdır.</p></div>
+  <div id="floors"><p class="empty">Yükleniyor…</p></div>
+ </section>
+ <section aria-labelledby="yk-h">
+  <div class="board">
+   <div class="sec-h"><h2 id="yk-h">AI Yönetim Kurulu</h2><p>CEO'ya danışmanlık yapan 12 üye. Karar yetkisi CEO'dadır; kurul öneri üretir, uzlaşıyı ve ayrışmayı görünür kılar.</p></div>
+   <div class="filters" id="filters" role="group" aria-label="Komiteye göre süz"></div>
+   <div class="grid12" id="board"></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">Portreler yapay zekâ ile üretilmiş kurgusal karakterlerdir. Ekip üyeleri gizlilik için baş harf ve rolle gösterilir. Kaynak: derslig-agents reposu, her sabah otomatik.</footer>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const gun=d=>{if(!d)return '—';const t=new Date(d+'T12:00:00'),n=new Date();const g=Math.round((n-t)/864e5);return g<=0?'bugün':g===1?'dün':g+' gün önce'};
+const img=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:`<img alt="">`;
+function render(d){
+ $('upd').textContent='Canlı · son güncelleme '+d.guncelleme;
+ const aj=d.ajanlar,insan=d.ekip.length;
+ $('stats').innerHTML=[[aj.length,'ajan','a'],[d.kurul.uyeler.length,'kurul üyesi','k'],[`${insan} / ${d.hedef_kadro}`,'ekip ofiste','']]
+  .map(([b,s,c])=>`<div class="stat ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('strip').innerHTML=aj.filter(a=>a.portre).map(a=>img(a.portre,a.ad)).join('');
+ const deps=[...new Set([...aj.map(a=>a.departman),...d.ekip.map(e=>e.departman)])];
+ $('floors').innerHTML=deps.map(dep=>{
+  const a=aj.filter(x=>x.departman===dep),e=d.ekip.filter(x=>x.departman===dep);
+  const cards=a.map(x=>{
+   const g=x.gozlem?`<div class="meter" role="img" aria-label="Gözlem ${x.gozlem.yapilan}/${x.gozlem.hedef}"><i style="width:${Math.min(100,100*x.gozlem.yapilan/x.gozlem.hedef)}%"></i></div><div class="meta">Gözlenen iş akışı: ${x.gozlem.yapilan} / ${x.gozlem.hedef}</div>`:'';
+   return `<article class="card">${img(x.portre,x.ad)}<div><h4>${esc(x.ad)}</h4><p class="r">${esc(x.rol)}</p>
+    <span class="tag ag">AI ajan</span><span class="tag ${x.durum.startsWith('Gözlem')?'ob':''}">${esc(x.durum)}</span>${x.bagli?`<span class="tag">↳ ${esc(x.bagli)}</span>`:''}
+    ${g}<div class="meta">Son çalışma: ${esc(gun(x.son_calisma))} · bu hafta ${esc(x.hafta_kayit)} kayıt</div></div></article>`}).join('');
+  const ppl=e.map(p=>`<span class="pp"><b>${esc(p.bas)}</b>${esc(p.ad?p.ad+' · ':'')}${esc(p.rol)}</span>`).join('');
+  return `<div class="floor"><div class="door"><h3>${esc(dep)}</h3><small>${a.length} ajan · ${e.length} insan</small></div>
+   ${cards?`<div class="cards">${cards}</div>`:'<p class="empty">Bu katta henüz ajan yok.</p>'}
+   ${ppl?`<div class="people" aria-label="Ekip">${ppl}</div>`:''}</div>`}).join('');
+ const kom=['Tümü',...d.kurul.komiteler];
+ $('filters').innerHTML=kom.map((k,i)=>`<button type="button" data-k="${esc(k)}" aria-pressed="${i===0}">${esc(k)}</button>`).join('');
+ $('board').innerHTML=d.kurul.uyeler.map(u=>`<figure class="m" data-kom="${esc(u.komite)}" style="margin:0">${img(u.portre,u.ad)}<h4>${esc(u.ad)}</h4><p>${esc(u.rol)}</p><p style="opacity:.75">${esc(u.komite)}</p></figure>`).join('');
+}
+function filt(k){
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const key=k.split(' ')[0];
+ document.querySelectorAll('#board .m').forEach(m=>m.classList.toggle('off',k!=='Tümü'&&!m.dataset.kom.includes(key)));
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filt(b.dataset.k)});
+fetch('data/status.json',{cache:'no-store'}).then(r=>r.json()).then(render)
+ .catch(()=>{$('floors').innerHTML='<p class="empty">Durum dosyası yüklenemedi.</p>';$('upd').textContent='Bağlantı yok'});
+}
+</script>
+</body>
+</html>

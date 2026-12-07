@@ -1,0 +1,187 @@
+{
+ "guncelleme": "2026-12-07 14:06",
+ "ajanlar": [
+  {
+   "id": "arif",
+   "ad": "Arif",
+   "rol": "CEO Yönetici Asistanı",
+   "departman": "CEO Ofisi",
+   "durum": "Pilot",
+   "bagli": null,
+   "son_calisma": "2026-12-07",
+   "hafta_kayit": 1,
+   "gozlem": null,
+   "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110116_1faf331a-fccc-46dc-8f0c-40ac0d1920f4.png"
+  },
+  {
+   "id": "defne",
+   "ad": "Defne",
+   "rol": "Marketing ajanı (büyüme ve dönüşüm)",
+   "departman": "Marketing (DMY)",
+   "durum": "Gözlem döneminde",
+   "bagli": null,
+   "son_calisma": "2026-11-29",
+   "hafta_kayit": 0,
+   "gozlem": {
+    "yapilan": 1,
+    "hedef": 10
+   },
+   "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110250_a8f5fba8-2af0-4f22-9613-9cfab9040b00.png"
+  },
+  {
+   "id": "modali",
+   "ad": "Modali",
+   "rol": "Derslig'in site içi modallarını yönetir",
+   "departman": "Marketing (DMY)",
+   "durum": "Pilot",
+   "bagli": "Defne (marketing)",
+   "son_calisma": "2026-11-29",
+   "hafta_kayit": 0,
+   "gozlem": null,
+   "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110249_fba22f24-5076-4ed0-91a5-746c38b2807c.png"
+  },
+  {
+   "id": "selim",
+   "ad": "Selim",
+   "rol": "Koçluk ve öğrenci başarısı ajanı (DPK)",
+   "departman": "Koçluk & Özel Ders (DPK)",
+   "durum": "Gözlem döneminde",
+   "bagli": null,
+   "son_calisma": "2026-11-29",
+   "hafta_kayit": 0,
+   "gozlem": {
+    "yapilan": 0,
+    "hedef": 10
+   },
+   "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110255_7d298282-1dfb-46ce-9091-b31de34b3c43.png"
+  }
+ ],
+ "ekip": [
+  {
+   "bas": "MÖ",
+   "ad": "Mehmet Özdemir",
+   "rol": "Co-Founder & CEO",
+   "departman": "CEO Ofisi"
+  },
+  {
+   "bas": "S",
+   "ad": null,
+   "rol": "Sosyal medya",
+   "departman": "Marketing (DMY)"
+  },
+  {
+   "bas": "F",
+   "ad": null,
+   "rol": "Grafik",
+   "departman": "Marketing (DMY)"
+  },
+  {
+   "bas": "H",
+   "ad": null,
+   "rol": "Koçluk ana sorumlu",
+   "departman": "Koçluk & Özel Ders (DPK)"
+  },
+  {
+   "bas": "B",
+   "ad": null,
+   "rol": "Koçluk yardımcı",
+   "departman": "Koçluk & Özel Ders (DPK)"
+  }
+ ],
+ "hedef_kadro": 21,
+ "kurul": {
+  "komiteler": [
+   "Finans ve Denetim",
+   "Büyüme ve Pazar",
+   "Eğitim ve İçerik",
+   "Teknoloji ve Ürün",
+   "Operasyon ve Organizasyon"
+  ],
+  "uyeler": [
+   {
+    "id": "ayse",
+    "ad": "Ayşe",
+    "rol": "Operasyon ve süreç",
+    "komite": "Teknoloji · Operasyon (başkan)",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110250_bc825436-7827-4eb7-b00f-16fd14922452.png"
+   },
+   {
+    "id": "kerem",
+    "ad": "Kerem",
+    "rol": "Strateji ve birim ekonomisi",
+    "komite": "Finans · Büyüme",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110249_3c2d328f-5ebf-4b04-842a-6446a892d824.png"
+   },
+   {
+    "id": "zeynep",
+    "ad": "Zeynep",
+    "rol": "Okul ve kolej yönetimi",
+    "komite": "Büyüme · Eğitim · Operasyon",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110256_1be27e8a-23c8-42f7-adef-213d1ee30cb7.png"
+   },
+   {
+    "id": "murat",
+    "ad": "Murat",
+    "rol": "B2C pazarlama",
+    "komite": "Büyüme (başkan)",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110254_fda89fc5-ba28-4314-9881-bc6d09de027c.png"
+   },
+   {
+    "id": "selin",
+    "ad": "Selin",
+    "rol": "Finans yönetimi (CFO)",
+    "komite": "Finans (başkan) · Operasyon",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110253_b509eafe-dcaf-4cdb-8499-5790d44ac671.png"
+   },
+   {
+    "id": "tolga",
+    "ad": "Tolga",
+    "rol": "Hazine ve finansman",
+    "komite": "Finans",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110257_4d410bde-8d83-4ef6-ba17-a32d82a29b4d.png"
+   },
+   {
+    "id": "hakan",
+    "ad": "Hakan",
+    "rol": "Vergi ve teşvik (YMM)",
+    "komite": "Finans",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110255_6169537a-7dd6-4530-9adb-fadc8c3f4ae5.png"
+   },
+   {
+    "id": "deniz",
+    "ad": "Deniz",
+    "rol": "Öğrenme tasarımı",
+    "komite": "Eğitim · Teknoloji",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110251_c1f5a1db-3813-4e37-8c10-cd94e90bedbd.png"
+   },
+   {
+    "id": "nil",
+    "ad": "Nil",
+    "rol": "Program ve ölçme-değerlendirme",
+    "komite": "Eğitim (başkan)",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110250_13725b6e-f8d7-4bcb-b803-4961efa62186.png"
+   },
+   {
+    "id": "gulay",
+    "ad": "Gülay Öğretmen",
+    "rol": "Sınıf gerçekliği",
+    "komite": "Eğitim",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110259_fbbfc51c-0ac2-49e6-842f-bbc1e1593cf5.png"
+   },
+   {
+    "id": "can",
+    "ad": "Can",
+    "rol": "Platform ve mimari",
+    "komite": "Teknoloji (başkan) · Operasyon",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110300_116ae39d-32b2-4ec7-b14f-48b74f03e0a2.png"
+   },
+   {
+    "id": "ece",
+    "ad": "Ece",
+    "rol": "Mobil ürün",
+    "komite": "Büyüme · Teknoloji",
+    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110301_a322147d-0b97-4078-8b93-8f150c2a31dd.png"
+   }
+  ]
+ }
+}
