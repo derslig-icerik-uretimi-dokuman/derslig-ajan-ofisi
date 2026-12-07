@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-07 14:06",
+ "guncelleme": "2026-12-07 14:24",
  "ajanlar": [
   {
    "id": "arif",
@@ -64,28 +64,94 @@
    "departman": "CEO Ofisi"
   },
   {
-   "bas": "S",
-   "ad": null,
+   "bas": "İÖ",
+   "ad": "İbrahim Emre Özdemir",
+   "rol": "CFO & COO",
+   "departman": "CEO Ofisi"
+  },
+  {
+   "bas": "MA",
+   "ad": "Mehmet Aydın",
+   "rol": "Genel Müdür Yardımcısı",
+   "departman": "CEO Ofisi"
+  },
+  {
+   "bas": "SS",
+   "ad": "Selen Sıdal",
    "rol": "Sosyal medya",
    "departman": "Marketing (DMY)"
   },
   {
-   "bas": "F",
-   "ad": null,
-   "rol": "Grafik",
+   "bas": "FT",
+   "ad": "Furkan Tanrıkulu",
+   "rol": "Grafik tasarım",
    "departman": "Marketing (DMY)"
   },
   {
-   "bas": "H",
-   "ad": null,
+   "bas": "N",
+   "ad": "Nurcan",
+   "rol": "Telemarketing",
+   "departman": "CRM & Telemarketing (DCT)"
+  },
+  {
+   "bas": "RŞ",
+   "ad": "Rabia Şahin",
+   "rol": "Telemarketing",
+   "departman": "CRM & Telemarketing (DCT)"
+  },
+  {
+   "bas": "EŞ",
+   "ad": "Elif Şinol",
+   "rol": "Kurumsal Gelişim ve Büyüme Müdürü",
+   "departman": "Kurumsal Satış & Destek (DKS)"
+  },
+  {
+   "bas": "SÇ",
+   "ad": "Sezgin Çağlar",
+   "rol": "Kurumsal Destek ve Ürün Geliştirme",
+   "departman": "Kurumsal Satış & Destek (DKS)"
+  },
+  {
+   "bas": "MU",
+   "ad": "Merve Uğur",
+   "rol": "Kurumsal destek",
+   "departman": "Kurumsal Satış & Destek (DKS)"
+  },
+  {
+   "bas": "HE",
+   "ad": "Hüseyin Er",
    "rol": "Koçluk ana sorumlu",
    "departman": "Koçluk & Özel Ders (DPK)"
   },
   {
-   "bas": "B",
-   "ad": null,
+   "bas": "BH",
+   "ad": "Büşra Nur Huka",
    "rol": "Koçluk yardımcı",
    "departman": "Koçluk & Özel Ders (DPK)"
+  },
+  {
+   "bas": "İÖ",
+   "ad": "İbrahim Özdemir",
+   "rol": "İçerik editörü",
+   "departman": "İçerik (DAY)"
+  },
+  {
+   "bas": "BK",
+   "ad": "Burcu Esra Köse",
+   "rol": "İçerik",
+   "departman": "İçerik (DAY)"
+  },
+  {
+   "bas": "AÇ",
+   "ad": "Anıl Çalışkol",
+   "rol": "CTO",
+   "departman": "Yazılım (DDY)"
+  },
+  {
+   "bas": "A",
+   "ad": "Alperen",
+   "rol": "Muhasebe uzmanı",
+   "departman": "Finans (DFD)"
   }
  ],
  "hedef_kadro": 21,
