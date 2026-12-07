@@ -77,6 +77,29 @@ section{padding:clamp(32px,5vw,64px) 0 0}
 .av .yk{background:#0b5d63}
 .legend2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px;color:var(--mute);margin-top:12px}
 .legend2 i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.room{pointer-events:auto;cursor:pointer;border-radius:8px;transition:background .2s,box-shadow .2s}
+.room:hover,.room:focus-visible{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 3px rgba(224,17,95,.75);outline:none}
+.pin{width:clamp(20px,3.4vw,34px);height:clamp(20px,3.4vw,34px);border-radius:50%;display:grid;place-items:center;padding:0;font:700 clamp(8px,1.1vw,11px) "Red Hat Display",sans-serif;color:#fff;background:#0b1f4b;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);overflow:hidden;cursor:pointer}
+.pin img{width:100%;height:100%;object-fit:cover}.pin.a{border-color:#e0115f}.pin.k{background:#0b5d63;border-color:#5fd0c9}
+dialog#zoom{width:min(860px,94vw);max-height:94vh;border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto}
+dialog#zoom::backdrop{background:rgba(7,15,38,.7)}
+.zh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.zh h3{font-size:26px}.zh small{color:var(--mute);font-size:13px;display:block;margin-top:4px}
+#zclose{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer}
+#zview{width:100%;background-repeat:no-repeat;max-height:52vh;animation:zin .35s ease-out}
+@keyframes zin{from{transform:scale(.6);opacity:.3}to{transform:none;opacity:1}}
+#zpeople{display:flex;flex-wrap:wrap;gap:12px 14px;padding:16px 18px 6px}
+#zpeople .pin{width:64px;height:auto;aspect-ratio:auto;border-radius:14px;background:transparent;border:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+#zpeople .pin>img,#zpeople .pin>span{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:700 16px "Red Hat Display",sans-serif;border:3px solid transparent}
+#zpeople .pin.a>img{border-color:#e0115f}#zpeople .pin.k>img{border-color:#5fd0c9}
+#zpeople .pin em{font:600 12.5px "Red Hat Text",sans-serif;font-style:normal;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zpeople .pin.on>img,#zpeople .pin.on>span{box-shadow:0 0 0 3px var(--paper),0 0 0 6px #ffb703}
+#zdetail{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:12px 18px 22px;align-items:start}
+#zdetail:empty{display:none}
+#zdetail h4{margin:2px 0;font:700 21px "Red Hat Display",sans-serif}#zdetail .r{margin:0 0 8px;color:var(--mute)}
+.dav{width:88px;height:88px;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:900 28px "Red Hat Display",sans-serif}
+.dav img{width:100%;height:100%;object-fit:cover}.dav.k{background:#0b5d63}
+@media(prefers-reduced-motion:reduce){#zview{animation:none}.room{transition:none}}
 footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.strip{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.live i{animation:none}.strip img,.m{transition:none}}
@@ -96,7 +119,7 @@ footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
 </header>
 <main class="wrap">
  <section aria-labelledby="of-h">
-  <div class="sec-h"><h2 id="of-h">Ofis, kuşbakışı</h2><p>400 m²'lik katın üstten görünümü. Her odada kimin çalıştığını görürsün; bir kişiye ya da ajana dokununca departmanına gidersin.</p></div>
+  <div class="sec-h"><h2 id="of-h">Ofis, kuşbakışı</h2><p>400 m²'lik katın üstten görünümü. Bir odaya dokun, oda büyüsün; içerideki kişiye dokun, ayrıntısı açılsın.</p></div>
   <div class="office" id="office"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_112824_15727933-29ec-4fc6-91ca-9a0f40110582.png" alt="Derslig ofisinin kuşbakışı görünümü: dokuz oda, lobi ve yönetim kurulu salonu"></div>
   <div class="legend2"><span><i style="background:#0b1f4b"></i>İnsan</span><span><i style="background:#e0115f"></i>AI ajan</span><span><i style="background:#0b5d63"></i>AI Yönetim Kurulu</span></div>
  </section>
@@ -112,6 +135,7 @@ footer{padding:40px 0 56px;color:var(--mute);font-size:13px}
   </div>
  </section>
 </main>
+<dialog id="zoom" aria-labelledby="ztitle"><div class="zh"><div><h3 id="ztitle"></h3><small id="zsub"></small></div><button type="button" id="zclose" aria-label="Kapat">×</button></div><div id="zview" role="img" aria-label="Odanın yakından görünümü"></div><div id="zpeople"></div><div id="zdetail" aria-live="polite"></div></dialog>
 <footer class="wrap">Portreler yapay zekâ ile üretilmiş kurgusal karakterlerdir. Kaynak: derslig-agents reposu, her sabah otomatik.</footer>
 <script>
 {
@@ -122,14 +146,47 @@ const img=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy
 const ODA={ceo:[2,2,28,32,'CEO Ofisi'],yaz:[31,2,37,32,'Yazılım'],icr:[69,2,26,32,'İçerik'],krm:[2,35,24,33,'Kurumsal'],yk:[27.3,35,18.5,33,'YK Salonu'],mut:[46.5,35,26.5,33,'Mutfak'],mkt:[73.7,35,21.3,33,'Marketing'],crm:[2,69,24,27,'CRM & Telemarketing'],lob:[27.3,69,26.6,27,'Lobi'],fin:[54.9,69,17.5,27,'Finans'],koc:[73.3,69,21.7,27,'Koçluk']};
 const DEP2ODA={'CEO Ofisi':'ceo','Marketing (DMY)':'mkt','Koçluk & Özel Ders (DPK)':'koc','CRM & Telemarketing (DCT)':'crm','Kurumsal Satış & Destek (DKS)':'krm','İçerik (DAY)':'icr','Yazılım (DDY)':'yaz','Finans (DFD)':'fin'};
 const slug=s=>'dep-'+(DEP2ODA[s]||String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+let OD=null;
+function people(d){
+ const by={};const add=(o,x)=>{(by[o]=by[o]||[]).push(x)};
+ d.ajanlar.forEach(a=>{const o=DEP2ODA[a.departman];if(o)add(o,{t:'a',ad:a.ad,bas:a.ad[0],img:a.portre,rol:a.rol,dep:a.departman,x:a})});
+ d.ekip.forEach(p=>{const o=DEP2ODA[p.departman];if(o)add(o,{t:'h',ad:p.ad,bas:p.bas,rol:p.rol,dep:p.departman})});
+ d.kurul.uyeler.forEach(u=>add('yk',{t:'k',ad:u.ad,bas:u.ad[0],img:u.portre,rol:u.rol,dep:'AI Yönetim Kurulu',kom:u.komite}));
+ return by;
+}
+const chip=(p,i,big)=>`<button type="button" class="pin ${p.t}" data-i="${i}" aria-label="${esc(p.ad)}, ${esc(p.rol)}">${p.img?`<img src="${esc(p.img)}" alt="">`:`<span>${esc(p.bas)}</span>`}${big?`<em>${esc(p.ad.split(' ')[0])}</em>`:''}</button>`;
 function office(d){
- const by={};const add=(oda,html)=>{(by[oda]=by[oda]||[]).push(html)};
- d.ajanlar.forEach(a=>{const o=DEP2ODA[a.departman];if(o)add(o,`<a class="ag" href="#${slug(a.departman)}" title="${esc(a.ad)} · ${esc(a.rol)} (AI ajan)">${a.portre?`<img src="${esc(a.portre)}" alt="${esc(a.ad)}">`:esc(a.ad[0])}</a>`)});
- d.ekip.forEach(p=>{const o=DEP2ODA[p.departman];if(o)add(o,`<a href="#${slug(p.departman)}" title="${esc(p.ad)} · ${esc(p.rol)}">${esc(p.bas)}</a>`)});
- add('yk',`<span class="yk" title="AI Yönetim Kurulu: ${d.kurul.uyeler.length} üye">${d.kurul.uyeler.length}</span>`);
+ OD=people(d);
  $('office').insertAdjacentHTML('beforeend',Object.entries(ODA).map(([id,[x,y,w,hh,ad]])=>{
-  const ppl=by[id]||[];const cls=id==='yk'?'rl yk':(ppl.length?'rl':'rl dim');
-  return `<div class="room" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%">${ppl.length?`<div class="av">${ppl.join('')}</div>`:''}<a class="${cls}" href="#${id==='yk'?'yk-h':'dep-'+id}">${esc(ad)}</a></div>`}).join(''));
+  const ppl=OD[id]||[];const cls=id==='yk'?'rl yk':(ppl.length?'rl':'rl dim');
+  const pins=id==='yk'?`<span class="pin k cnt">${ppl.length}</span>`:ppl.map((p,i)=>chip(p,i,false)).join('');
+  return `<div class="room" data-oda="${id}" role="button" tabindex="0" aria-label="${esc(ad)} odasını aç" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%">${ppl.length?`<div class="av">${pins}</div>`:''}<span class="${cls}">${esc(ad)}</span></div>`}).join(''));
+ $('office').addEventListener('click',e=>{const r=e.target.closest('.room');if(!r)return;const b=e.target.closest('.pin[data-i]');openRoom(r.dataset.oda,b?+b.dataset.i:null)});
+ $('office').addEventListener('keydown',e=>{const r=e.target.closest('.room');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openRoom(r.dataset.oda,null)}});
+ $('zclose').addEventListener('click',()=>$('zoom').close());
+ $('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
+}
+function openRoom(id,sel){
+ const [x,y,w,hh,ad]=ODA[id],ppl=OD[id]||[],img=$('office').querySelector('img').src;
+ const v=$('zview');v.style.aspectRatio=`${w}/${hh}`;v.style.backgroundImage=`url("${img}")`;
+ v.style.backgroundSize=`${10000/w}% ${10000/hh}%`;v.style.backgroundPosition=`${x/(100-w)*100}% ${y/(100-hh)*100}%`;
+ $('ztitle').textContent=ad;
+ $('zsub').textContent=ppl.length?`${ppl.filter(p=>p.t!=='h').length} ajan · ${ppl.filter(p=>p.t==='h').length} insan`:'Ortak alan';
+ $('zpeople').innerHTML=ppl.length?ppl.map((p,i)=>chip(p,i,true)).join(''):'<p class="empty">Bu odada masa yok; herkesin ortak alanı.</p>';
+ $('zpeople').onclick=e=>{const b=e.target.closest('.pin');if(b)detail(id,+b.dataset.i)};
+ detail(id,sel??(ppl.length?0:null));
+ if(!$('zoom').open)$('zoom').showModal();
+}
+function detail(id,i){
+ const box=$('zdetail');document.querySelectorAll('#zpeople .pin').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ if(i==null){box.innerHTML='';return}
+ const p=OD[id][i],a=p.x;let rows='';
+ if(p.t==='a'){rows=`<span class="tag ag">AI ajan</span><span class="tag ${a.durum.startsWith('Gözlem')?'ob':''}">${esc(a.durum)}</span>${a.bagli?`<span class="tag">↳ ${esc(a.bagli)}</span>`:''}
+   ${a.gozlem?`<div class="meter"><i style="width:${Math.min(100,100*a.gozlem.yapilan/a.gozlem.hedef)}%"></i></div><div class="meta">Gözlenen iş akışı: ${a.gozlem.yapilan} / ${a.gozlem.hedef}</div>`:''}
+   <div class="meta">Son çalışma: ${esc(gun(a.son_calisma))} · bu hafta ${esc(a.hafta_kayit)} kayıt</div>`}
+ else if(p.t==='k'){rows=`<span class="tag" style="background:#0b5d63;color:#fff">AI Yönetim Kurulu</span><div class="meta">Komite: ${esc(p.kom)}</div><div class="meta">Karar vermez; CEO'ya görüş ve öneri sunar.</div>`}
+ else{rows=`<span class="tag">Ekip</span><div class="meta">${esc(p.dep)}</div>`}
+ box.innerHTML=`<div class="dav ${p.t}">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(p.bas)}</div><div><h4>${esc(p.ad)}</h4><p class="r">${esc(p.rol)}</p>${rows}</div>`;
 }
 function render(d){
  $('upd').textContent='Canlı · son güncelleme '+d.guncelleme;

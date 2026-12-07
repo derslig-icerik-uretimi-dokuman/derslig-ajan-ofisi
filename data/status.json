@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-07 14:30",
+ "guncelleme": "2026-12-07 14:35",
  "ajanlar": [
   {
    "id": "arif",
@@ -64,16 +64,64 @@
    "departman": "CEO Ofisi"
   },
   {
-   "bas": "İÖ",
-   "ad": "İbrahim Emre Özdemir",
-   "rol": "CFO & COO",
-   "departman": "CEO Ofisi"
-  },
-  {
    "bas": "MA",
    "ad": "Mehmet Aydın",
    "rol": "Genel Müdür Yardımcısı",
-   "departman": "CEO Ofisi"
+   "departman": "Yazılım (DDY)"
+  },
+  {
+   "bas": "AÇ",
+   "ad": "Anıl Çalışkol",
+   "rol": "CTO & Chief Transformation Officer",
+   "departman": "Yazılım (DDY)"
+  },
+  {
+   "bas": "E",
+   "ad": "Erdinç",
+   "rol": "Yazılım",
+   "departman": "Yazılım (DDY)"
+  },
+  {
+   "bas": "T",
+   "ad": "Tohid",
+   "rol": "Yazılım",
+   "departman": "Yazılım (DDY)"
+  },
+  {
+   "bas": "İÖ",
+   "ad": "İbrahim Özdemir",
+   "rol": "İçerik editörü",
+   "departman": "İçerik (DAY)"
+  },
+  {
+   "bas": "BK",
+   "ad": "Burcu Esra Köse",
+   "rol": "İçerik",
+   "departman": "İçerik (DAY)"
+  },
+  {
+   "bas": "EŞ",
+   "ad": "Elif Şinol",
+   "rol": "Kurumsal Gelişim ve Büyüme Müdürü",
+   "departman": "Kurumsal Satış & Destek (DKS)"
+  },
+  {
+   "bas": "RŞ",
+   "ad": "Rabia Şahin",
+   "rol": "Kurumsal gelişim ve büyüme",
+   "departman": "Kurumsal Satış & Destek (DKS)"
+  },
+  {
+   "bas": "SÇ",
+   "ad": "Sezgin Çağlar",
+   "rol": "Kurumsal Destek ve Ürün Geliştirme",
+   "departman": "Kurumsal Satış & Destek (DKS)"
+  },
+  {
+   "bas": "MU",
+   "ad": "Merve Uğur",
+   "rol": "Kurumsal destek",
+   "departman": "Kurumsal Satış & Destek (DKS)"
   },
   {
    "bas": "SS",
@@ -94,28 +142,16 @@
    "departman": "CRM & Telemarketing (DCT)"
   },
   {
-   "bas": "RŞ",
-   "ad": "Rabia Şahin",
-   "rol": "Telemarketing",
-   "departman": "CRM & Telemarketing (DCT)"
+   "bas": "İÖ",
+   "ad": "İbrahim Emre Özdemir",
+   "rol": "CFO & COO",
+   "departman": "Finans (DFD)"
   },
   {
-   "bas": "EŞ",
-   "ad": "Elif Şinol",
-   "rol": "Kurumsal Gelişim ve Büyüme Müdürü",
-   "departman": "Kurumsal Satış & Destek (DKS)"
-  },
-  {
-   "bas": "SÇ",
-   "ad": "Sezgin Çağlar",
-   "rol": "Kurumsal Destek ve Ürün Geliştirme",
-   "departman": "Kurumsal Satış & Destek (DKS)"
-  },
-  {
-   "bas": "MU",
-   "ad": "Merve Uğur",
-   "rol": "Kurumsal destek",
-   "departman": "Kurumsal Satış & Destek (DKS)"
+   "bas": "A",
+   "ad": "Alperen",
+   "rol": "Muhasebe uzmanı",
+   "departman": "Finans (DFD)"
   },
   {
    "bas": "HE",
@@ -128,30 +164,6 @@
    "ad": "Büşra Nur Huka",
    "rol": "Koçluk yardımcı",
    "departman": "Koçluk & Özel Ders (DPK)"
-  },
-  {
-   "bas": "İÖ",
-   "ad": "İbrahim Özdemir",
-   "rol": "İçerik editörü",
-   "departman": "İçerik (DAY)"
-  },
-  {
-   "bas": "BK",
-   "ad": "Burcu Esra Köse",
-   "rol": "İçerik",
-   "departman": "İçerik (DAY)"
-  },
-  {
-   "bas": "AÇ",
-   "ad": "Anıl Çalışkol",
-   "rol": "CTO & Chief Transformation Officer",
-   "departman": "Yazılım (DDY)"
-  },
-  {
-   "bas": "A",
-   "ad": "Alperen",
-   "rol": "Muhasebe uzmanı",
-   "departman": "Finans (DFD)"
   }
  ],
  "hedef_kadro": 21,
