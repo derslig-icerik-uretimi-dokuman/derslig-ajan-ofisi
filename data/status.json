@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-07 14:47",
+ "guncelleme": "2026-12-08 08:41",
  "ajanlar": [
   {
    "id": "arif",
@@ -9,7 +9,7 @@
    "durum": "Pilot",
    "bagli": null,
    "son_calisma": "2026-12-07",
-   "hafta_kayit": 1,
+   "hafta_kayit": 3,
    "gozlem": null,
    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110116_1faf331a-fccc-46dc-8f0c-40ac0d1920f4.png"
   },
@@ -47,10 +47,10 @@
    "departman": "Koçluk & Özel Ders (DPK)",
    "durum": "Gözlem döneminde",
    "bagli": null,
-   "son_calisma": "2026-11-29",
-   "hafta_kayit": 0,
+   "son_calisma": "2026-12-07",
+   "hafta_kayit": 5,
    "gozlem": {
-    "yapilan": 0,
+    "yapilan": 7,
     "hedef": 10
    },
    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110255_7d298282-1dfb-46ce-9091-b31de34b3c43.png"
