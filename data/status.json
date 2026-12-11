@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-10 08:41",
+ "guncelleme": "2026-12-11 08:41",
  "ajanlar": [
   {
    "id": "arif",
@@ -20,8 +20,8 @@
    "departman": "Marketing (DMY)",
    "durum": "Gözlem döneminde",
    "bagli": null,
-   "son_calisma": "2026-11-29",
-   "hafta_kayit": 0,
+   "son_calisma": "2026-12-10",
+   "hafta_kayit": 1,
    "gozlem": {
     "yapilan": 1,
     "hedef": 10
@@ -35,8 +35,8 @@
    "departman": "Marketing (DMY)",
    "durum": "Pilot",
    "bagli": "Defne (marketing)",
-   "son_calisma": "2026-11-29",
-   "hafta_kayit": 0,
+   "son_calisma": "2026-12-10",
+   "hafta_kayit": 3,
    "gozlem": null,
    "portre": "https://d8j0ntlcm91z4.cloudfront.net/user_3F2UCVJ9QhQCGyA80mOxcebeUYM/hf_20261207_110249_fba22f24-5076-4ed0-91a5-746c38b2807c.png"
   },
