@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-12 08:41",
+ "guncelleme": "2026-12-13 08:41",
  "ajanlar": [
   {
    "id": "arif",
@@ -20,8 +20,8 @@
    "departman": "Marketing (DMY)",
    "durum": "Gözlem döneminde",
    "bagli": null,
-   "son_calisma": "2026-12-10",
-   "hafta_kayit": 1,
+   "son_calisma": "2026-12-12",
+   "hafta_kayit": 4,
    "gozlem": {
     "yapilan": 1,
     "hedef": 10
