@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19 08:41",
+ "guncelleme": "2026-12-20 08:42",
  "ajanlar": [
   {
    "id": "arif",
@@ -21,7 +21,7 @@
    "durum": "Gözlem döneminde",
    "bagli": null,
    "son_calisma": "2026-12-12",
-   "hafta_kayit": 3,
+   "hafta_kayit": 0,
    "gozlem": {
     "yapilan": 1,
     "hedef": 10
